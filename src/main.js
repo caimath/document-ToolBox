@@ -909,7 +909,7 @@ $('#compress-action').addEventListener('click', async (event) => {
   startProgress('Préparation du moteur PDF', 'Le fichier est traité sur cet appareil.', true);
   try {
     await nextFrame();
-    const worker = new Worker(new URL('/document-ToolBox/assets/compress-worker.js', window.location.href), { type: 'module' });
+    const worker = new Worker(new URL('./assets/compress-worker.js', document.baseURI), { type: 'module' });
     const file = state.compressFile;
     worker.onmessage = async ({ data }) => {
       if (data.type === 'progress') {

@@ -13,7 +13,6 @@ const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     let path = normalize(decodeURIComponent(url.pathname)).replace(/^[/\\]+/, '');
-    path = path.replace(/^document-ToolBox[/\\]/i, '');
     let file = join(dist, path || 'index.html');
     if (!(await stat(file)).isFile()) file = join(dist, 'index.html');
     res.writeHead(200, { 'Content-Type': mime[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' });

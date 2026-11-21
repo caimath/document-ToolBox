@@ -31,13 +31,11 @@ await build({
     name: 'pdf-worker-url',
     setup(api) {
       api.onResolve({ filter: /pdf\.worker\.min\.mjs\?url$/ }, () => ({ path: 'pdf-worker-url', namespace: 'pdf-worker-url' }));
-      api.onLoad({ filter: /.*/, namespace: 'pdf-worker-url' }, () => ({ contents: "export default './pdf.worker.min.mjs';", loader: 'js' }));
+      api.onLoad({ filter: /.*/, namespace: 'pdf-worker-url' }, () => ({ contents: "export default new URL('./pdf.worker.min.mjs', import.meta.url).href;", loader: 'js' }));
     },
   }],
 });
-const html = (await readFile(join(root, 'index.html'), 'utf8'))
-  .replace('</head>', '    <link rel="stylesheet" href="/document-ToolBox/assets/app.css" />\n  </head>')
-  .replace('    <script type="module" src="/src/main.js"></script>', '    <script type="module" src="/document-ToolBox/assets/app.js"></script>');
+const html = await readFile(join(root, 'index.html'), 'utf8');
 await writeFile(join(output, 'index.html'), html);
 await cp(join(root, 'mentions-legales.html'), join(output, 'mentions-legales.html'));
 await cp(join(root, 'confidentialite.html'), join(output, 'confidentialite.html'));

@@ -71,7 +71,7 @@ Les bibliothèques et le WebAssembly sont inclus dans les fichiers construits du
 | [`src/main.js`](src/main.js) | Interactions de la page, sélection et retrait des fichiers, progression, aperçu et traitements PDF. Les fonctions de nettoyage des métadonnées et de conversion photo sont aussi ici. |
 | [`src/compress-worker.js`](src/compress-worker.js) | Lance qpdf WebAssembly dans un Worker, transmet la progression et renvoie le PDF optimisé. |
 | [`src/style.css`](src/style.css) | Palette Nuit électrique, cartes, formulaires, états, accessibilité et règles d’affichage mobile. |
-| [`scripts/build.js`](scripts/build.js) | Construit le site dans `dist/`, regroupe le code et copie les fichiers WebAssembly et le worker PDF.js. Il ajoute également le chemin de base `/document-ToolBox/` utilisé sur GitHub Pages. |
+| [`scripts/build.js`](scripts/build.js) | Construit le site dans `dist/`, regroupe le code et copie les fichiers WebAssembly et le worker PDF.js. |
 | [`scripts/dev-server.js`](scripts/dev-server.js) | Construit puis sert `dist/` en local. Si le port 4173 est pris, il essaie les ports suivants. |
 | [`package.json`](package.json) et [`package-lock.json`](package-lock.json) | Déclarent les scripts et versions de dépendances du projet. |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Automatise le build et la publication GitHub Pages depuis `main`, ou à la demande. |
